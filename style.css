@@ -12,6 +12,7 @@
 
 html{
     font-size: 62.5%;
+    scroll-behavior: smooth;
 }
 
 body{
@@ -42,7 +43,7 @@ header{
     color: #e0ffff;
     font-weight: 800;
     cursor: pointer;
-    transition: 0.5 ease;
+    transition: 0.5s ease;
 }
 
 .logo:hover{
@@ -67,7 +68,8 @@ nav a.active{
 @media(max-width:995px){
     nav{
         position: absolute;
-        top: 100%;
+        display: none;
+        top: 0;
         right: 0;
         width: 40%;
         border-left: 3px solid #e0ffff;
@@ -91,7 +93,7 @@ nav a.active{
     nav a:hover,
     nav a.active{
         padding: 1rem;
-        border-radius: 0.5;
+        border-radius: 0.5rem;
         border-bottom: 0.5rem solid #e0ffff;
     }
 }
@@ -141,28 +143,34 @@ span{
 .home-img img.hover{
     font-size: 1.8rem;
     font-weight: 500;
+    transform: scale(1.05);
+}
+
+.social-icons{
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 3rem;
 }
 
 .social-icons a{
-    display: inline-flex;
+    display: flex;
     justify-content: center;
     align-items: center;
-    width: 4rem;
-    height: 4rem;
+    width: 4.5rem;
+    height: 4.5rem;
     background-color: transparent;
-    border: 0.2rem solid #e0ffff;
+    border: 2px solid #e0ffff;
     font-size: 2rem;
     border-radius: 50%;
-    margin: 3rem 1.5rem 3rem 0;
-    transition: 0.3s ease;
-    color: white;
+    transition: all 0.3s ease;
+    color: #e0ffff;
 }
 
 .social-icons a:hover{
     color: black;
-    transform: scale(1.3) translateY(-5px);
+    transform: translateY(-5px);
     background-color: #e0ffff;
-    box-shadow: 0 0 25px #e0ffff;
+    box-shadow: 0 0 20px #e0ffff;
 }
 
 .typing-text{
@@ -182,13 +190,7 @@ span{
 }
 
 .typing-text span::after{
-    content: "";
-    background-color: black;
-    width: calc(100% + 8px);
-    height: 100%;
-    border-left: 3px solid black;
-    right: -8;
-    animation: cursor 0.6s infinite;
+    display: none;
 }
 
 @keyframes cursor{
@@ -206,4 +208,95 @@ span{
     }
 }
 
-@media
+@media(max-width: 1000px){
+    .home{
+        gap: 4rem;
+    }
+}
+
+@media(max-width: 995px){
+    .home{
+        flex-direction: column;
+        margin: 5rem 4rem;
+    }
+}
+
+.home .home-content h3{
+    font-size: 2.5rem;
+}
+
+.home-img img{
+    width: 70vh;
+    margin-top: 4rem;
+}
+
+.about{
+    min-height: 100vh;
+    padding: 15rem 9% 5rem;
+    background-color: black;
+}
+
+.about-content{
+    max-width: 900px;
+}
+
+.about-content h1{
+    font-size: 5rem;
+    margin-bottom: 3rem;
+    color: white;
+}
+
+.about-content p{
+    font-size: 2rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    color: #ddd;
+}
+
+/* GALLERY PAGE */
+
+.gallery{
+    min-height: 100vh;
+    padding: 15rem 9% 5rem;
+    background-color: black;
+}
+
+.gallery-content{
+    text-align: center;
+}
+
+.gallery-content h1{
+    font-size: 5rem;
+    margin-bottom: 1rem;
+}
+
+.gallery-content p{
+    font-size: 1.8rem;
+    color: #ddd;
+    margin-bottom: 5rem;
+}
+
+.gallery-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.gallery-item{
+    overflow: hidden;
+    border-radius: 1.5rem;
+    border: 2px solid #e0ffff;
+    transition: 0.3s ease;
+}
+
+.gallery-item:hover{
+    transform: scale(1.03);
+    box-shadow: 0 0 20px #e0ffff;
+}
+
+.gallery-item img{
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+}
